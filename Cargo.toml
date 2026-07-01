@@ -1,0 +1,33 @@
+[package]
+name = "msp430-sharp128"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Critical runtime support for MSP430 bare-metal execution
+msp430-rt = "0.4"
+
+# HAL
+embedded-hal = "1.0" 
+
+# Sharp display layout engine and graphic tools
+ls013b7dh03 = { version = "0.4", features = ["embedded_graphics"] }
+embedded-graphics = "0.8"
+
+# Panic halt
+panic-halt = "1.0.0"
+
+[dependencies.msp430]
+version = "0.4"  # Use your target version
+features = ["critical-section-single-core"]
+
+# PAC specifically for the MSP430FR5994 MCU
+[dependencies.msp430fr5994]
+version = "0.2.0"
+features = ["critical-section"]
+
+[profile.release]
+lto = false
+codegen-units = 1
+
+

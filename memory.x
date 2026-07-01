@@ -1,0 +1,7 @@
+MEMORY
+{
+    RAM      : ORIGIN = 0x1C00, LENGTH = 4K
+    FRAM     : ORIGIN = 0x4400, LENGTH = 256K
+    ROM      : ORIGIN = 0x4400, LENGTH = 256K
+    VECTORS  : ORIGIN = 0xFFE0, LENGTH = 32
+}

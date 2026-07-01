@@ -1,0 +1,19 @@
+[unstable]
+build-std = ["core", "alloc"]
+
+[build]
+target = "msp430-none-elf"
+
+[target.msp430-none-elf]
+rustflags = [
+  "-C", "link-arg=-mhwmult=16bit",
+  "-L", "/home/linuxbrew/.linuxbrew/Cellar/gcc-msp430-elf/9.3.1-11_1/lib/gcc/msp430-elf/9.3.1/430/",
+  "-C", "link-arg=/home/linuxbrew/.linuxbrew/Cellar/gcc-msp430-elf/9.3.1-11_1/lib/gcc/msp430-elf/9.3.1/430/libgcc.a",
+  # Forces the linker to pull the missing __mspabi symbols from the math-multiplier library
+  "-C", "link-arg=-lmul_f5",
+  "-C", "link-arg=-mmcu=msp430",
+  "-C", "link-arg=-Tlink.x",
+  "-C", "link-arg=-nostartfiles",
+  "-C", "link-arg=-Wl,--gc-sections",
+]
+
